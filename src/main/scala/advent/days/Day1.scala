@@ -5,21 +5,20 @@ import advent.{Solution, Task}
 object Day1 extends Task {
 
   override def solve(input: List[String]): (Solution, Solution) = {
-    val (left, right) = input
-      .map(i => i.split("\\s+"))
-      .map {
-        case Array(l, r) => (l.toLong, r.toLong)
-      }
-      .unzip
+    val numbers = input
+      .map(_.toInt)
+      .groupMapReduce(i => i)(_ => 1)(_ + _)
+      .toList
+
+    def solution[B](comparator: ((Int, Int)) => B)(implicit ord: Ordering[B]) = numbers
+      .sortBy(comparator)
+      .take(3)
+      .map(_._1)
+      .product
 
       (
-        () => left.sorted.zip(right.sorted).map(_ - _).map(Math.abs).sum,
-        () => {
-          val rightOccurrences = right.groupBy(identity).view.mapValues(_.size).toMap
-          left.map(i => (i, rightOccurrences.getOrElse(i, 0)))
-            .map(_ * _)
-            .sum
-        }
+        () => solution(-_._2),
+        () => solution(_._2)
       )
   }
 }
