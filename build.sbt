@@ -6,7 +6,7 @@ val scala3Version = "3.5.2"
 lazy val root = project
   .in(file("."))
   .settings(
-    name := "advent-of-code-2024",
+    name := "advent-of-code-scala",
     version := "0.1.0-SNAPSHOT",
 
     scalacOptions ++= Seq(
